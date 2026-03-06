@@ -1,0 +1,321 @@
+.records-page {
+  padding: 2rem 0;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1F2937;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.filters-toolbar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(31, 41, 55, 0.1);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.download-btn {
+  background: #16A34A;
+  color: white;
+  border-color: #16A34A;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+}
+
+.download-btn:hover {
+  background: #15803D;
+  box-shadow: 0 4px 20px rgba(22, 163, 74, 0.3);
+}
+
+.records-container {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(31, 41, 55, 0.1);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #6B7280;
+  font-size: 1.125rem;
+}
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.record-card {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.record-card:hover {
+  box-shadow: 0 4px 16px rgba(31, 41, 55, 0.1);
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: rgba(37, 99, 235, 0.1);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.record-header h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.record-date {
+  font-size: 0.875rem;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.record-class {
+  font-size: 0.875rem;
+  background: rgba(37, 99, 235, 0.2);
+  color: #2563EB;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.record-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.record-table thead {
+  background: rgba(31, 41, 55, 0.05);
+}
+
+.record-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #1F2937;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 0.875rem;
+}
+
+.record-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.2s ease;
+}
+
+.record-table tbody tr:hover {
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.record-table td {
+  padding: 1rem;
+  color: #1F2937;
+  font-size: 0.875rem;
+}
+
+.status-present {
+  background: rgba(22, 163, 74, 0.05);
+}
+
+.status-absent {
+  background: rgba(220, 38, 38, 0.05);
+}
+
+.status-od {
+  background: rgba(217, 119, 6, 0.05);
+}
+
+.student-name {
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.clickable-name {
+  cursor: pointer;
+  color: var(--primary-blue);
+  transition: color 0.2s;
+}
+.clickable-name:hover {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+
+.status-cell {
+  font-weight: 600;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.status-badge.present {
+  background: #16A34A;
+  color: white;
+}
+
+.status-badge.absent {
+  background: #DC2626;
+  color: white;
+}
+
+.status-badge.od {
+  background: #D97706;
+  color: white;
+}
+
+.od-reason {
+  color: #6B7280;
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+.action-cell {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-small {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+}
+
+.btn-small:hover {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 8px rgba(31, 41, 55, 0.1);
+}
+
+.btn-small.edit {
+  color: #2563EB;
+}
+
+.btn-small.save {
+  color: #16A34A;
+  border-color: rgba(22, 163, 74, 0.3);
+  background: rgba(22, 163, 74, 0.1);
+}
+
+.btn-small.cancel {
+  color: #DC2626;
+  border-color: rgba(220, 38, 38, 0.3);
+  background: rgba(220, 38, 38, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .filters-toolbar {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .search-input {
+    min-width: auto;
+  }
+
+  .record-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .record-table {
+    font-size: 0.8125rem;
+  }
+
+  .record-table th,
+  .record-table td {
+    padding: 0.75rem;
+  }
+
+  .action-cell {
+    gap: 0.25rem;
+  }
+
+  .btn-small {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .records-container {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .record-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .record-table thead {
+    display: none;
+  }
+
+  .record-table tbody,
+  .record-table tr,
+  .record-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .record-table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+  }
+
+  .record-table td:before {
+    content: attr(data-label);
+    position: absolute;
+    left: 6px;
+    font-weight: 600;
+    text-align: left;
+  }
+}

@@ -1,0 +1,396 @@
+/* Student Analytics Styling */
+
+.student-analytics-container {
+  padding: 2rem;
+}
+
+.analytics-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.analytics-empty h3 {
+  font-size: 1.5rem;
+  color: #333;
+  margin: 1rem 0;
+}
+
+.analytics-empty p {
+  color: #666;
+}
+
+.analytics-header {
+  margin-bottom: 2rem;
+}
+
+.analytics-header h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin: 0;
+  font-weight: 700;
+}
+
+.analytics-subtitle {
+  color: #666;
+  margin: 0.5rem 0 0 0;
+  font-size: 1rem;
+}
+
+/* Student Selector */
+
+.student-selector-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.student-selector-card label {
+  font-weight: 600;
+  color: #333;
+  min-width: 150px;
+}
+
+.student-select {
+  flex: 1;
+  min-width: 250px;
+  padding: 0.8rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.student-select:hover,
+.student-select:focus {
+  border-color: #667eea;
+  outline: none;
+}
+
+/* Student Info Card */
+
+.student-info-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+}
+
+.student-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.student-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.student-header-content {
+  flex: 1;
+}
+
+.student-header-content h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+.student-header-content p {
+  margin: 0.3rem 0 0 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.risk-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.risk-badge.critical {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+}
+
+.risk-badge.at_risk {
+  background: rgba(255, 152, 0, 0.2);
+  color: #ff9800;
+}
+
+.risk-badge.safe {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+}
+
+/* Overall Stats */
+
+.overall-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.stat:hover {
+  background: #f0f0f0;
+}
+
+.stat.highlight {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+}
+
+.stat-icon {
+  font-size: 1.8rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+.stat-info {
+  flex: 1;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #333;
+  margin-top: 0.2rem;
+}
+
+/* Charts Grid */
+
+.analytics-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Subject Details */
+
+.subject-details-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.subject-details-card h3 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.2rem;
+  color: #333;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.8rem;
+}
+
+.subject-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.subject-header,
+.subject-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  padding: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  align-items: center;
+}
+
+.subject-header {
+  background: #f8f9fa;
+  font-weight: 700;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.subject-row:last-child {
+  border-bottom: none;
+}
+
+.subject-row:hover {
+  background: #f8f9fa;
+}
+
+.col-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.col-present,
+.col-total,
+.col-percent {
+  text-align: center;
+  color: #666;
+}
+
+.col-percent .good {
+  color: #4caf50;
+  font-weight: 700;
+}
+
+.col-percent .warning {
+  color: #ff9800;
+  font-weight: 700;
+}
+
+.col-percent .danger {
+  color: #f44336;
+  font-weight: 700;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1024px) {
+  .student-analytics-container {
+    padding: 1.5rem;
+  }
+
+  .analytics-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .student-selector-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .student-selector-card label {
+    min-width: auto;
+  }
+
+  .student-select {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-analytics-container {
+    padding: 1rem;
+  }
+
+  .analytics-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .student-info-card {
+    padding: 1rem;
+  }
+
+  .student-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .overall-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .subject-header,
+  .subject-row {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    padding: 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-analytics-container {
+    padding: 0.8rem;
+  }
+
+  .analytics-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .student-header {
+    padding-bottom: 1rem;
+  }
+
+  .overall-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+
+  .stat {
+    padding: 0.8rem;
+  }
+
+  .stat-icon {
+    font-size: 1.4rem;
+  }
+
+  .stat-value {
+    font-size: 1.3rem;
+  }
+
+  .subject-header,
+  .subject-row {
+    grid-template-columns: 1fr 0.8fr 0.8fr 0.8fr;
+    padding: 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .subject-table {
+    border: none;
+  }
+
+  .subject-header,
+  .subject-row {
+    border: 1px solid #e0e0e0;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+  }
+}

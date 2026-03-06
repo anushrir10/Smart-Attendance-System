@@ -1,0 +1,413 @@
+/* AttendanceRecords.css - Liquid Glass Theme */
+
+.attendance-records-section {
+  margin: 2rem 0;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+.records-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.download-btn {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.download-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+}
+
+.download-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #64748b;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.empty-state h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 0.5rem 0;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.records-table-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  background: rgba(248, 250, 252, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.records-table thead th {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.records-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.records-table tbody tr:hover {
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.records-table tbody tr.present {
+  background: rgba(22, 163, 74, 0.05);
+}
+
+.records-table tbody tr.absent {
+  background: rgba(220, 38, 38, 0.05);
+}
+
+.records-table tbody tr.od {
+  background: rgba(217, 119, 6, 0.05);
+}
+
+.records-table tbody td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+  vertical-align: middle;
+}
+
+.date-cell {
+  font-weight: 500;
+  color: #374151;
+  min-width: 100px;
+}
+
+.dept-cell, .class-cell, .subject-cell {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.student-cell {
+  min-width: 150px;
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.student-name {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.student-roll {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.status-cell {
+  min-width: 120px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.present {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: white;
+}
+
+.status-badge.absent {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: white;
+}
+
+.status-badge.od {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: white;
+}
+
+.status-editor {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.status-edit-btn {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.status-edit-btn.present {
+  background: #16a34a;
+  color: white;
+}
+
+.status-edit-btn.present:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
+.status-edit-btn.absent {
+  background: #dc2626;
+  color: white;
+}
+
+.status-edit-btn.absent:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.status-edit-btn.od {
+  background: #d97706;
+  color: white;
+}
+
+.status-edit-btn.od:hover {
+  background: #b45309;
+  transform: translateY(-1px);
+}
+
+.cancel-btn {
+  background: #6b7280;
+  color: white;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background: #4b5563;
+  transform: translateY(-1px);
+}
+
+.actions-cell {
+  min-width: 80px;
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.edit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.records-summary {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(37, 99, 235, 0.1);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(248, 250, 252, 0.8);
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+  border: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.summary-label {
+  font-weight: 500;
+  color: #64748b;
+}
+
+.summary-value {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .glass-card {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+
+  .records-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .download-btn {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .records-table {
+    font-size: 0.8rem;
+  }
+
+  .records-table thead th,
+  .records-table tbody td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .student-cell {
+    min-width: 120px;
+  }
+
+  .status-cell {
+    min-width: 100px;
+  }
+
+  .status-editor {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .status-edit-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .records-summary {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .summary-item {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .records-table-container {
+    margin: 0 -1rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .records-table {
+    font-size: 0.75rem;
+  }
+
+  .records-table thead th,
+  .records-table tbody td {
+    padding: 0.5rem 0.25rem;
+  }
+
+  .student-info {
+    gap: 0.125rem;
+  }
+
+  .student-name {
+    font-size: 0.8rem;
+  }
+
+  .student-roll {
+    font-size: 0.7rem;
+  }
+
+  .status-badge {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .edit-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+  }
+}
