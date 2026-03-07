@@ -6,9 +6,9 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #ffffff 0%, #e8f4ff 50%, #f0f8ff 100%);
+  background: var(--background, #f6f9ff);
   min-height: 100vh;
-  color: #1a2a4e;
+  color: var(--text-primary, #1a2a4e);
 }
 
 button {

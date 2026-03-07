@@ -14,6 +14,111 @@
   --shadow-hover: 0 12px 40px rgba(31, 41, 55, 0.15);
 }
 
+.app[data-theme="dark"] {
+  --primary-blue: #60A5FA;
+  --accent-blue: #93C5FD;
+  --background: #0F172A;
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(71, 85, 105, 0.4);
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --success: #22C55E;
+  --warning: #FBBF24;
+  --danger: #EF4444;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ============ DARK MODE ELEMENT OVERRIDES ============ */
+.app[data-theme="dark"] .glass-card,
+.app[data-theme="dark"] .glass-panel,
+.app[data-theme="dark"] .record-card,
+.app[data-theme="dark"] .topbar,
+.app[data-theme="dark"] .card {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(71, 85, 105, 0.4);
+  color: var(--text-primary);
+}
+
+.app[data-theme="dark"] .record-header h4,
+.app[data-theme="dark"] .record-details strong,
+.app[data-theme="dark"] .glass-panel h2,
+.app[data-theme="dark"] .topbar-title,
+.app[data-theme="dark"] .card h3,
+.app[data-theme="dark"] .student-name-percent,
+.app[data-theme="dark"] .stat-item-percent .value,
+.app[data-theme="dark"] h1,
+.app[data-theme="dark"] h2,
+.app[data-theme="dark"] h3,
+.app[data-theme="dark"] h4,
+.app[data-theme="dark"] h5,
+.app[data-theme="dark"] h6 {
+  color: var(--text-primary);
+}
+
+.app[data-theme="dark"] .record-details p,
+.app[data-theme="dark"] .card p,
+.app[data-theme="dark"] p,
+.app[data-theme="dark"] span,
+.app[data-theme="dark"] label,
+.app[data-theme="dark"] .stat-item-percent .label {
+  color: var(--text-secondary);
+}
+
+.app[data-theme="dark"] .record-header {
+  border-bottom-color: rgba(71, 85, 105, 0.4);
+}
+
+.app[data-theme="dark"] .subject-dropdown {
+  background: rgba(30, 41, 59, 0.85);
+  color: var(--text-primary);
+  border-color: rgba(71, 85, 105, 0.5);
+}
+
+/* Global input/select dark mode override */
+.app[data-theme="dark"] input,
+.app[data-theme="dark"] select,
+.app[data-theme="dark"] textarea,
+.app[data-theme="dark"] .glass-input,
+.app[data-theme="dark"] .glass-select {
+  background: rgba(30, 41, 59, 0.9) !important;
+  color: var(--text-primary) !important;
+  border-color: rgba(71, 85, 105, 0.5) !important;
+}
+
+.app[data-theme="dark"] input::placeholder,
+.app[data-theme="dark"] textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+.app[data-theme="dark"] select option {
+  background: #1e293b;
+  color: var(--text-primary);
+}
+
+.app[data-theme="dark"] .glass-button {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(71, 85, 105, 0.5);
+  color: var(--text-primary);
+}
+
+.app[data-theme="dark"] .glass-button:hover {
+  background: rgba(51, 65, 85, 0.9);
+}
+
+.app[data-theme="dark"] .glass-button.primary {
+  background: var(--primary-blue);
+  color: #fff;
+}
+
+.app[data-theme="dark"] .progress-bar-container {
+  background: rgba(255,255,255,0.08);
+}
+
+.app[data-theme="dark"] .app {
+  background: linear-gradient(135deg, var(--background) 0%, #1e293b 100%);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -27,6 +132,29 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== GLOBAL SELECT / DROPDOWN FIX ===== */
+/* Light mode: dark text on light background */
+select {
+  color: #1f2937;
+  background-color: #ffffff;
+}
+
+select option {
+  color: #1f2937;
+  background-color: #ffffff;
+}
+
+/* Dark mode: light text on dark background */
+.app[data-theme="dark"] select {
+  color: #f1f5f9 !important;
+  background-color: #1e293b !important;
+}
+
+.app[data-theme="dark"] select option {
+  color: #f1f5f9 !important;
+  background-color: #1e293b !important;
 }
 
 .app {

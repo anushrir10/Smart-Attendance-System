@@ -3,21 +3,40 @@ import Navbar from './components/Navbar';
 import DashboardCards from './components/DashboardCards';
 import Attendance from './components/Attendance';
 import Analytics from './components/Analytics';
-import Calendar from './components/Calendar';
 import Records from './components/Records';
+import MonthlyView from './components/MonthlyView';
+import HeatmapCalendar from './components/HeatmapCalendar';
+import PDFReport from './components/PDFReport';
 import StudentProfile from './components/StudentProfile';
+import MonthlyReport from './components/MonthlyReport';
+import AttendanceAlerts from './components/AttendanceAlerts';
+import Leaderboard from './components/Leaderboard';
+import AdminDashboard from './components/AdminDashboard';
+import QRScannerPage from './components/QRScannerPage';
+import ParentAlerts from './components/ParentAlerts';
+import ScanPage from './components/ScanPage';
 import './App.css';
 
-function App() {
-  const [currentPage, setCurrentPage] = useState('dashboard');
+function AppContent() {
+  // Determine if the URL is /scan to show ScanPage instead of dashboard
+  const isScanRoute = window.location.pathname === '/scan';
+  
+  // Temporarily bypass authentication for debugging
+  const [currentPage, setCurrentPage] = useState(isScanRoute ? 'scan' : 'attendance');
   const [attendanceRecords, setAttendanceRecords] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loadingRecords, setLoadingRecords] = useState(true);
   const [error, setError] = useState(null);
   const [selectedStudent, setSelectedStudent] = useState(null);
+  const [darkMode, setDarkMode] = useState(false);
+  const [parentAlerts, setParentAlerts] = useState([]);
 
   useEffect(() => {
     fetchAttendanceRecords();
-    const interval = setInterval(fetchAttendanceRecords, 30000);
+    fetchParentAlerts();
+    const interval = setInterval(() => {
+      fetchAttendanceRecords();
+      fetchParentAlerts();
+    }, 30000);
     return () => clearInterval(interval);
   }, []);
 
@@ -33,7 +52,19 @@ function App() {
       setError('Failed to load attendance records. Please check if the backend is running.');
       setAttendanceRecords([]);
     } finally {
-      setLoading(false);
+      setLoadingRecords(false);
+    }
+  };
+
+  const fetchParentAlerts = async () => {
+    try {
+      const response = await fetch('http://localhost:5000/alerts');
+      if (response.ok) {
+        const data = await response.json();
+        setParentAlerts(Array.isArray(data) ? data : []);
+      }
+    } catch (err) {
+      console.error('Error fetching parent alerts:', err);
     }
   };
 
@@ -45,25 +76,53 @@ function App() {
 
   const renderPage = () => {
     switch (currentPage) {
+      case 'home':
+        return <DashboardCards records={attendanceRecords} />;
       case 'attendance':
         return <Attendance onSave={fetchAttendanceRecords} {...commonProps} />;
       case 'analytics':
         return <Analytics {...commonProps} />;
-      case 'calendar':
-        return <Calendar records={attendanceRecords} />;
-      case 'records':
-        return <Records records={attendanceRecords} onUpdate={fetchAttendanceRecords} {...commonProps} />;
-      default:
+      case 'dashboard':
         return <DashboardCards records={attendanceRecords} />;
+      case 'monthly-view':
+        return <MonthlyView records={attendanceRecords} />;
+      case 'heatmap-calendar':
+        return <HeatmapCalendar records={attendanceRecords} />;
+      case 'reports':
+        return <PDFReport records={attendanceRecords} />;
+      case 'monthly-report':
+        return <MonthlyReport records={attendanceRecords} />;
+      case 'alerts':
+        return <AttendanceAlerts records={attendanceRecords} />;
+      case 'leaderboard':
+        return <Leaderboard records={attendanceRecords} />;
+      case 'admin':
+        return <AdminDashboard records={attendanceRecords} />;
+      case 'qr-scanner':
+        return <QRScannerPage />;
+      case 'parent-alerts':
+        return <ParentAlerts alerts={parentAlerts} />;
+      case 'scan':
+        return <ScanPage />;
+      default:
+        return <Attendance onSave={fetchAttendanceRecords} {...commonProps} />;
     }
   };
 
   return (
-    <div className="app">
-      <Navbar currentPage={currentPage} setCurrentPage={setCurrentPage} />
+    <div className="app" data-theme={darkMode ? 'dark' : 'light'}>
+      {currentPage !== 'scan' && (
+        <Navbar 
+          currentPage={currentPage} 
+          setCurrentPage={setCurrentPage}
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+          parentAlerts={parentAlerts}
+        />
+      )}
       <div className="main-content">
         {error && <div className="error-banner">{error}</div>}
-        {loading && currentPage === 'dashboard' ? (
+        {loadingRecords && currentPage === 'dashboard' ? (
           <div className="loading-spinner">
             <p>Loading attendance data...</p>
           </div>
@@ -80,6 +139,10 @@ function App() {
       )}
     </div>
   );
+}
+
+function App() {
+  return <AppContent />;
 }
 
 export default App;

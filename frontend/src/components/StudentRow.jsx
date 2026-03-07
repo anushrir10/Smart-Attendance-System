@@ -24,11 +24,12 @@ const StudentRow = ({ student, status, odReason, onStatusChange, onOdReasonChang
         ></div>
         <div className="student-details">
           <h3 className="student-name" onClick={() => onNameClick && onNameClick(student)}>{student.name}</h3>
-          <p className="student-roll">{student.rollNo}</p>
+          <p className="student-roll">{student.enrollmentNumber || student.enrollmentNumber || student.rollNo}</p>
         </div>
       </div>
 
       <div className="attendance-controls">
+        <div className="status-buttons">
         <button
           className={`status-button present ${status === 'Present' ? 'active' : ''}`}
           onClick={() => onStatusChange(student.id, 'Present')}
@@ -47,6 +48,7 @@ const StudentRow = ({ student, status, odReason, onStatusChange, onOdReasonChang
         >
           OD
         </button>
+        </div>
       </div>
 
       {status === 'OD' && (

@@ -1,236 +1,182 @@
-import React, { useMemo } from 'react';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-  LineElement,
-  PointElement,
-} from 'chart.js';
-import { Bar, Doughnut, Line } from 'react-chartjs-2';
+import React, { useState, useMemo } from 'react';
+import ClassAttendanceChart from './Charts/ClassAttendanceChart';
+import SubjectAttendanceChart from './Charts/SubjectAttendanceChart';
+import MonthlyTrendChart from './Charts/MonthlyTrendChart';
+import TopStudents from './Charts/TopStudents';
+import StudentMetrics from './Charts/StudentMetrics';
+import Filters from './Filters';
+import studentsData from '../data/students';
+import { subjects as allSubjects } from '../data/academicData';
 import './Analytics.css';
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-  LineElement,
-  PointElement
-);
+const Analytics = ({ records }) => {
+  const [department, setDepartment] = useState('');
+  const [section, setSection] = useState('');
+  const [subject, setSubject] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
 
-const Analytics = ({ records, onStudentClick }) => {
-  const stats = useMemo(() => {
-    const allStudents = {};
-    const subjectStats = {};
-    const classStats = {};
+  const departments = useMemo(() => {
+    return Array.from(new Set(studentsData.map(s => s.department))).sort();
+  }, []);
 
-    records.forEach(record => {
+  const sections = useMemo(() => {
+    if (!department) return [];
+    return Array.from(new Set(studentsData
+      .filter(s => s.department === department)
+      .map(s => s.section))).sort();
+  }, [department]);
+
+  const subjects = useMemo(() => allSubjects[department] || [], [department]);
+
+  // Calculate summary statistics
+  const summaryStats = useMemo(() => {
+    const filteredRecords = records.filter(r =>
+      (!department || r.department === department) &&
+      (!section || r.section === section)
+    );
+
+    if (filteredRecords.length === 0) {
+      return {
+        totalStudents: 0,
+        avgAttendance: '0.0',
+        lowAttendanceCount: 0,
+        subjectsCount: 0
+      };
+    }
+
+    // Get unique students
+    const uniqueStudents = new Set();
+    const studentAttendance = {};
+
+    filteredRecords.forEach(record => {
+      new Set(record.students.map(s => s.id)).forEach(id => uniqueStudents.add(id));
+
       record.students.forEach(student => {
-        allStudents[student.id] = allStudents[student.id] || { ...student, total: 0, present: 0, absent: 0, od: 0 };
-        allStudents[student.id].total++;
-        if (student.status === 'Present') allStudents[student.id].present++;
-        if (student.status === 'Absent') allStudents[student.id].absent++;
-        if (student.status === 'OD') allStudents[student.id].od++;
-      });
-
-      if (!subjectStats[record.subject]) {
-        subjectStats[record.subject] = { total: 0, present: 0, absent: 0, od: 0 };
-      }
-      record.students.forEach(student => {
-        subjectStats[record.subject].total++;
-        if (student.status === 'Present') subjectStats[record.subject].present++;
-        if (student.status === 'Absent') subjectStats[record.subject].absent++;
-        if (student.status === 'OD') subjectStats[record.subject].od++;
-      });
-
-      const key = `${record.class || 'Unknown'}`;
-      if (!classStats[key]) {
-        classStats[key] = { total: 0, present: 0, absent: 0, od: 0 };
-      }
-      record.students.forEach(student => {
-        classStats[key].total++;
-        if (student.status === 'Present') classStats[key].present++;
-        if (student.status === 'Absent') classStats[key].absent++;
-        if (student.status === 'OD') classStats[key].od++;
+        if (!studentAttendance[student.id]) {
+          studentAttendance[student.id] = { attended: 0, total: 0 };
+        }
+        studentAttendance[student.id].total++;
+        if (student.status === 'Present') {
+          studentAttendance[student.id].attended++;
+        }
       });
     });
 
-    const atRisk = Object.values(allStudents).filter(s => s.total && (s.present / s.total) < 0.75);
-    const perfect = Object.values(allStudents).filter(s => s.total && (s.present / s.total) === 1);
-
-    return { allStudents, subjectStats, classStats, atRisk, perfect };
-  }, [records]);
-
-  const topStudents = useMemo(() => {
-    return Object.values(stats.allStudents)
-      .filter(s => s.total > 0)
-      .sort((a, b) => (b.present / b.total) - (a.present / a.total))
-      .slice(0, 5);
-  }, [stats.allStudents]);
-
-  // chart data calculations
-  const subjectChartData = useMemo(() => {
-    const labels = Object.keys(stats.subjectStats);
-    const data = labels.map(sub =>
-      Math.round((stats.subjectStats[sub].present / stats.subjectStats[sub].total) * 100)
+    // Calculate metrics
+    const totalStudents = uniqueStudents.size;
+    const attendancePercentages = Object.values(studentAttendance).map(s =>
+      s.total === 0 ? 0 : (s.attended / s.total) * 100
     );
+    const avgAttendance = attendancePercentages.length > 0
+      ? (attendancePercentages.reduce((a, b) => a + b, 0) / attendancePercentages.length).toFixed(1)
+      : '0.0';
+    const lowAttendanceCount = attendancePercentages.filter(p => p < 75).length;
+    const subjectsCount = new Set(filteredRecords.map(r => r.subject)).size;
+
     return {
-      labels,
-      datasets: [
-        {
-          label: 'Attendance %',
-          data,
-          backgroundColor: labels.map(() => 'rgba(37, 99, 235, 0.6)'),
-          borderColor: 'rgba(37, 99, 235, 1)',
-          borderWidth: 1,
-        },
-      ],
+      totalStudents,
+      avgAttendance,
+      lowAttendanceCount,
+      subjectsCount
     };
-  }, [stats.subjectStats]);
-
-  const classDistData = useMemo(() => {
-    const present = Object.values(stats.classStats).reduce((a, c) => a + c.present, 0);
-    const absent = Object.values(stats.classStats).reduce((a, c) => a + c.absent, 0);
-    const od = Object.values(stats.classStats).reduce((a, c) => a + c.od, 0);
-    return {
-      labels: ['Present', 'Absent', 'OD'],
-      datasets: [
-        {
-          data: [present, absent, od],
-          backgroundColor: ['#16A34A', '#DC2626', '#D97706'],
-        },
-      ],
-    };
-  }, [stats.classStats]);
-
-  const rankingChartData = useMemo(() => {
-    const labels = topStudents.map(s => s.name);
-    const data = topStudents.map(s => Math.round((s.present / s.total) * 100));
-    return {
-      labels,
-      datasets: [
-        {
-          label: 'Attendance %',
-          data,
-          backgroundColor: 'rgba(59, 130, 246, 0.6)',
-          borderColor: 'rgba(37, 99, 235, 1)',
-          borderWidth: 1,
-        },
-      ],
-    };
-  }, [topStudents]);
-
-  const monthlyAttendance = useMemo(() => {
-    const map = {};
-    records.forEach(r => {
-      const m = r.date.slice(0, 7);
-      if (!map[m]) map[m] = { present: 0, total: 0 };
-      map[m].total += r.students.length;
-      map[m].present += r.students.filter(s => s.status === 'Present').length;
-    });
-    const labels = Object.keys(map).sort();
-    const data = labels.map(m =>
-      Math.round((map[m].present / map[m].total) * 100)
-    );
-    return { labels, data };
-  }, [records]);
-
-  const monthlyChartData = {
-    labels: monthlyAttendance.labels,
-    datasets: [
-      {
-        label: 'Attendance %',
-        data: monthlyAttendance.data,
-        fill: false,
-        borderColor: '#2563EB',
-        backgroundColor: '#3B82F6',
-      },
-    ],
-  };
-
-  // insight arrays
-  const atRisk = stats.atRisk;
-  const perfect = stats.perfect;
-  const lowestSubjects = Object.entries(stats.subjectStats)
-    .map(([sub, stat]) => ({ subject: sub, percentage: Math.round((stat.present / stat.total) * 100) }))
-    .sort((a, b) => a.percentage - b.percentage)
-    .slice(0, 5);
-
-  const chartOptions = {
-    responsive: true,
-    plugins: { legend: { display: false } },
-  };
+  }, [records, department, section]);
 
   return (
     <div className="analytics-page">
-      <h1 className="page-title">Analytics & Insights</h1>
+      {/* Page Header */}
+      <div className="page-header">
+        <h1>📊 Analytics Dashboard</h1>
+        <p>Comprehensive attendance analytics and student performance metrics</p>
+      </div>
 
-      {/* Insights Cards */}
-      <div className="insights-grid">
-        <div className="insight-card at-risk">
-          <h3>⚠️ At Risk ({atRisk.length})</h3>
-          <p className="insight-subtitle">Students below 75% attendance</p>
-          <ul className="student-list">
-            {atRisk.slice(0, 5).map(student => (
-              <li key={student.id} onClick={() => onStudentClick && onStudentClick(student)} className="clickable-name">
-                {student.name} - {Math.round((student.present / student.total) * 100)}%
-              </li>
-            ))}
-          </ul>
+      {/* Filters */}
+      <Filters
+        departments={departments}
+        sections={sections}
+        subjects={subjects}
+        selectedDept={department}
+        selectedSection={section}
+        selectedSubject={subject}
+        onDeptChange={setDepartment}
+        onSectionChange={setSection}
+        onSubjectChange={setSubject}
+        searchTerm={searchTerm}
+        onSearchChange={setSearchTerm}
+      />
+
+      {/* Summary Cards */}
+      <div className="summary-cards-grid">
+        <div className="glass-card summary-card">
+          <div className="summary-icon">👥</div>
+          <div className="summary-content">
+            <div className="summary-label">Total Students</div>
+            <div className="summary-value">{summaryStats.totalStudents}</div>
+          </div>
         </div>
 
-        <div className="insight-card perfect">
-          <h3>⭐ Perfect Attendance ({perfect.length})</h3>
-          <p className="insight-subtitle">Students with 100% attendance</p>
-          <ul className="student-list">
-            {perfect.slice(0, 5).map(student => (
-              <li key={student.id} onClick={() => onStudentClick && onStudentClick(student)} className="clickable-name">
-                {student.name}
-              </li>
-            ))}
-          </ul>
+        <div className="glass-card summary-card">
+          <div className="summary-icon">📈</div>
+          <div className="summary-content">
+            <div className="summary-label">Avg Attendance</div>
+            <div className="summary-value">{summaryStats.avgAttendance}%</div>
+          </div>
         </div>
 
-        <div className="insight-card lowest">
-          <h3>📊 Subject Attendance</h3>
-          <p className="insight-subtitle">Attendance by subject</p>
-          <ul className="subject-list">
-            {lowestSubjects.map(({ subject, percentage }) => (
-              <li key={subject}>
-                {subject} - {percentage}%
-              </li>
-            ))}
-          </ul>
+        <div className="glass-card summary-card">
+          <div className="summary-icon">⚠️</div>
+          <div className="summary-content">
+            <div className="summary-label">Below 75%</div>
+            <div className="summary-value" style={{ color: '#ef4444' }}>
+              {summaryStats.lowAttendanceCount}
+            </div>
+          </div>
+        </div>
+
+        <div className="glass-card summary-card">
+          <div className="summary-icon">📚</div>
+          <div className="summary-content">
+            <div className="summary-label">Subjects</div>
+            <div className="summary-value">{summaryStats.subjectsCount}</div>
+          </div>
         </div>
       </div>
 
-      {/* Charts */}
-      <div className="charts-grid">
-        <div className="chart-card">
-          <h3>Subject Attendance</h3>
-          <Bar data={subjectChartData} options={chartOptions} />
-        </div>
-        <div className="chart-card">
-          <h3>Class Distribution</h3>
-          <Doughnut data={classDistData} options={chartOptions} />
-        </div>
-        <div className="chart-card">
-          <h3>Top Students</h3>
-          <Bar data={rankingChartData} options={{ ...chartOptions, indexAxis: 'y' }} />
-        </div>
-        <div className="chart-card">
-          <h3>Monthly Trend</h3>
-          <Line data={monthlyChartData} options={chartOptions} />
-        </div>
+      {/* Charts Grid Row 1 */}
+      <div className="analytics-grid">
+        <ClassAttendanceChart
+          records={records}
+          selectedDept={department}
+          selectedSection={section}
+          selectedSubject={subject}
+        />
+        <SubjectAttendanceChart
+          records={records}
+          selectedDept={department}
+          selectedSection={section}
+        />
       </div>
+
+      {/* Charts Grid Row 2 */}
+      <div className="analytics-grid">
+        <MonthlyTrendChart
+          records={records}
+          selectedDept={department}
+          selectedSection={section}
+          selectedSubject={subject}
+        />
+        <TopStudents
+          records={records}
+          selectedDept={department}
+          selectedSection={section}
+        />
+      </div>
+
+      {/* Student Metrics */}
+      <StudentMetrics
+        records={records}
+        selectedDept={department}
+        selectedSection={section}
+      />
     </div>
   );
 };

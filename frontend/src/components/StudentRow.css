@@ -5,12 +5,13 @@
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 10px;
   padding: 1.25rem;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1.5rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: stretch;
   box-shadow: 0 4px 16px rgba(31, 41, 55, 0.08);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 120px;
 }
 
 .student-row:hover {
@@ -21,8 +22,11 @@
 .student-info {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
-  min-width: 0;
+  text-align: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 .status-indicator {
@@ -61,8 +65,15 @@
 
 .attendance-controls {
   display: flex;
-  gap: 0.5rem;
+  justify-content: center;
   flex-shrink: 0;
+}
+
+.status-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .status-button {
@@ -75,6 +86,9 @@
   font-size: 0.875rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   color: #1F2937;
+  white-space: nowrap;
+  min-width: 70px;
+  text-align: center;
 }
 
 .status-button:hover {
@@ -116,12 +130,12 @@
 }
 
 .od-reason-section {
-  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 0.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.6);
+  margin-top: 0.75rem;
 }
 
 .od-label {
@@ -145,20 +159,25 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .student-row {
-    grid-template-columns: 1fr;
-    gap: 1rem;
     padding: 1rem;
+    min-height: auto;
+    gap: 0.75rem;
   }
 
-  .attendance-controls {
-    width: 100%;
-    justify-content: space-between;
+  .student-info {
+    gap: 0.75rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .status-buttons {
+    gap: 0.5rem;
   }
 
   .status-button {
     flex: 1;
     padding: 0.5rem 0.75rem;
     font-size: 0.8125rem;
+    min-width: 60px;
   }
 }
 
@@ -188,6 +207,7 @@
 
   .od-reason-section {
     padding-top: 0.5rem;
+    margin-top: 0.5rem;
   }
 
   .od-label {

@@ -72,7 +72,7 @@
 
 .students-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 1rem;
   margin-bottom: 2rem;
 }
@@ -159,6 +159,9 @@
     padding: 0.75rem;
   }
 }
+
+/* Empty State */
+.empty-state {
   text-align: center;
   padding: 3rem 1rem;
 }
@@ -789,6 +792,7 @@
   gap: 20px;
   margin-bottom: 30px;
 }
+.stat-mini {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.8);
@@ -1053,3 +1057,86 @@
     transform: translateY(0);
   }
 }
+
+/* ===== DARK MODE OVERRIDES FOR ATTENDANCE ===== */
+.app[data-theme="dark"] .filters-section,
+.app[data-theme="dark"] .students-section {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(71, 85, 105, 0.4);
+}
+
+.app[data-theme="dark"] .filter-group label {
+  color: var(--text-secondary);
+}
+
+.app[data-theme="dark"] .page-header h1,
+.app[data-theme="dark"] .students-header h2 {
+  color: var(--text-primary);
+}
+
+.app[data-theme="dark"] .page-header p {
+  color: var(--text-secondary);
+}
+
+.app[data-theme="dark"] .stat-item {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(71, 85, 105, 0.4);
+}
+
+.app[data-theme="dark"] .stat-number {
+  color: var(--text-primary);
+}
+
+.app[data-theme="dark"] .stat-label {
+  color: var(--text-secondary);
+}
+
+.app[data-theme="dark"] .stat-card {
+  background: rgba(30, 41, 59, 0.85);
+}
+
+.app[data-theme="dark"] .student-card {
+  background: rgba(30, 41, 59, 0.85);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+.app[data-theme="dark"] .student-name {
+  color: var(--text-primary);
+}
+
+.app[data-theme="dark"] .student-roll {
+  color: var(--text-secondary);
+}
+
+.app[data-theme="dark"] .student-info {
+  border-bottom-color: rgba(71, 85, 105, 0.4);
+}
+
+.app[data-theme="dark"] .radio-option:hover {
+  background: rgba(71, 85, 105, 0.3);
+}
+
+.app[data-theme="dark"] .attendance-table-container {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(71, 85, 105, 0.3);
+}
+
+.app[data-theme="dark"] .attendance-table td {
+  border-bottom-color: rgba(71, 85, 105, 0.2);
+  color: var(--text-primary);
+}
+
+.app[data-theme="dark"] .attendance-table tbody tr:hover {
+  background: rgba(71, 85, 105, 0.2);
+}
+
+.app[data-theme="dark"] .status-btn {
+  background: rgba(30, 41, 59, 0.8);
+  color: var(--text-secondary);
+  border-color: rgba(71, 85, 105, 0.4);
+}
+
+.app[data-theme="dark"] .info-value {
+  color: var(--text-primary);
+}
+

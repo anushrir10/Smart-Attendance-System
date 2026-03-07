@@ -40,10 +40,10 @@ const Calendar = ({ records }) => {
   };
 
   const getDayColor = (intensity) => {
-    if (intensity >= 90) return '#1E3A8A';
-    if (intensity >= 75) return '#3B82F6';
-    if (intensity >= 50) return '#93C5FD';
-    return '#E0E7FF';
+    // Phase 4 Heatmap: Green/Yellow/Red based on attendance percentage
+    if (intensity >= 75) return '#22C55E'; // Green for good attendance
+    if (intensity >= 50) return '#FACC15'; // Yellow for moderate attendance
+    return '#EF4444'; // Red for low attendance
   };
 
   const days = [];
@@ -96,20 +96,16 @@ const Calendar = ({ records }) => {
       <div className="calendar-container">
         <div className="calendar-legend">
           <div className="legend-item">
-            <div className="legend-color" style={{ backgroundColor: '#1E3A8A' }}></div>
-            <span>90-100%</span>
+            <div className="legend-color" style={{ backgroundColor: '#22C55E' }}></div>
+            <span>≥75% (Good)</span>
           </div>
           <div className="legend-item">
-            <div className="legend-color" style={{ backgroundColor: '#3B82F6' }}></div>
-            <span>75-89%</span>
+            <div className="legend-color" style={{ backgroundColor: '#FACC15' }}></div>
+            <span>50-75% (Moderate)</span>
           </div>
           <div className="legend-item">
-            <div className="legend-color" style={{ backgroundColor: '#93C5FD' }}></div>
-            <span>50-74%</span>
-          </div>
-          <div className="legend-item">
-            <div className="legend-color" style={{ backgroundColor: '#E0E7FF' }}></div>
-            <span>&lt;50%</span>
+            <div className="legend-color" style={{ backgroundColor: '#EF4444' }}></div>
+            <span>&lt;50% (Low)</span>
           </div>
         </div>
 

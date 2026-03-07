@@ -1,202 +1,170 @@
 .analytics-page {
-  padding: 2rem 0;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-.page-title {
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #1F2937;
-  text-align: center;
-  margin-bottom: 2rem;
+  color: #1f2937;
+  margin-bottom: 10px;
 }
 
-.insights-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.insight-card {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 14px;
-  padding: 1.5rem;
-  box-shadow: 0 8px 32px rgba(31, 41, 55, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.insight-card:hover {
-  box-shadow: 0 12px 40px rgba(31, 41, 55, 0.15);
-  transform: translateY(-2px);
-}
-
-.insight-card h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #1F2937;
-  margin: 0 0 0.5rem 0;
-}
-
-.insight-subtitle {
-  font-size: 0.875rem;
-  color: #6B7280;
-  margin: 0 0 1rem 0;
-}
-
-.student-list,
-.subject-list {
-  list-style: none;
+.page-header p {
+  font-size: 1rem;
+  color: #6b7280;
   margin: 0;
-  padding: 0;
 }
 
-.student-list li,
-.subject-list li {
-  padding: 0.5rem 0;
-  color: #1F2937;
-  font-size: 0.875rem;
-}
-
-.insight-card.at-risk {
-  border-left: 4px solid #DC2626;
-}
-
-.insight-card.perfect {
-  border-left: 4px solid #16A34A;
-}
-
-.insight-card.lowest {
-  border-left: 4px solid #F59E0B;
-}
-
-.top-students-section,
-.class-stats-section {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 14px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 8px 32px rgba(31, 41, 55, 0.1);
-}
-
-.top-students-section h2,
-.class-stats-section h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #1F2937;
-  margin: 0 0 1.5rem 0;
-}
-
-.ranking-table {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.ranking-header,
-.ranking-row {
+/* Summary Cards Grid */
+.summary-cards-grid {
   display: grid;
-  grid-template-columns: 0.5fr 2fr 1fr;
-  gap: 1rem;
-  padding: 1rem;
-  border-radius: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.summary-card {
+  display: flex;
   align-items: center;
-}
-
-.ranking-header {
-  background: rgba(37, 99, 235, 0.1);
-  font-weight: 600;
-  color: #2563EB;
-}
-
-.ranking-row {
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  gap: 15px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
 }
 
-.ranking-row:hover {
-  background: rgba(255, 255, 255, 0.8);
-  transform: translateX(4px);
+.summary-card:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
 }
 
-.rank {
-  text-align: center;
-  font-weight: 700;
-  color: #2563EB;
+.summary-icon {
+  font-size: 2.5rem;
+  line-height: 1;
 }
 
-.name {
-  color: #1F2937;
+.summary-content {
+  flex: 1;
+}
+
+.summary-label {
+  font-size: 0.875rem;
+  color: #6b7280;
   font-weight: 500;
+  margin-bottom: 5px;
 }
 
-.percentage {
-  text-align: right;
-  font-weight: 600;
-  color: #16A34A;
+.summary-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
 }
 
-.stats-grid {
+/* Analytics Grid */
+.analytics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
 }
 
-.charts-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-bottom: 2rem;
+@media (max-width: 1200px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.chart-card {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 14px;
-  padding: 1.5rem;
-  box-shadow: 0 8px 32px rgba(31, 41, 55, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Glass Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
 }
 
-.chart-card h3 {
-  margin-bottom: 1rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #1F2937;
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
 }
 
-.class-stat-card {
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 10px;
-  padding: 1rem;
+.glass-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 20px 0;
 }
 
-.class-stat-card h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #1F2937;
-  margin: 0 0 1rem 0;
-}
-
-.stat-bars {
+/* Chart Container */
+.chart-container {
+  min-height: 350px;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
 }
 
-.bar {
+.chart-container > div:last-child {
+  flex: 1;
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .analytics-page {
+    padding: 15px;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .summary-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .summary-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .summary-icon {
+    font-size: 2rem;
+  }
+
+  .summary-value {
+    font-size: 1.5rem;
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .glass-card {
+    padding: 15px;
+  }
+
+  .glass-card h3 {
+    font-size: 1.1rem;
+  }
 }
 
 .bar-label {

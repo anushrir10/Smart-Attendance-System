@@ -21,12 +21,16 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const login = useCallback(async (email, password) => {
-        const res = await authAPI.login({ email, password });
-        const { token, ...userData } = res.data;
-        localStorage.setItem('token', token);
-        localStorage.setItem('user', JSON.stringify(userData));
-        setUser(userData);
-        return userData;
+        // Simple authentication for demo
+        if (email === 'admin@rit.edu' && password === 'admin123') {
+            const userData = { email, role: 'ADMIN', name: 'Admin User' };
+            localStorage.setItem('token', 'demo-token');
+            localStorage.setItem('user', JSON.stringify(userData));
+            setUser(userData);
+            return userData;
+        } else {
+            throw new Error('Invalid credentials');
+        }
     }, []);
 
     const register = useCallback(async (formData) => {
