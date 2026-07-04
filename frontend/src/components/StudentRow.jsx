@@ -31,20 +31,23 @@ const StudentRow = ({ student, status, odReason, onStatusChange, onOdReasonChang
       <div className="attendance-controls">
         <div className="status-buttons">
         <button
+          type="button"
           className={`status-button present ${status === 'Present' ? 'active' : ''}`}
-          onClick={() => onStatusChange(student.id, 'Present')}
+          onClick={() => onStatusChange(student.enrollmentNumber, 'Present')}
         >
           Present
         </button>
         <button
+          type="button"
           className={`status-button absent ${status === 'Absent' ? 'active' : ''}`}
-          onClick={() => onStatusChange(student.id, 'Absent')}
+          onClick={() => onStatusChange(student.enrollmentNumber, 'Absent')}
         >
           Absent
         </button>
         <button
+          type="button"
           className={`status-button od ${status === 'OD' ? 'active' : ''}`}
-          onClick={() => onStatusChange(student.id, 'OD')}
+          onClick={() => onStatusChange(student.enrollmentNumber, 'OD')}
         >
           OD
         </button>
@@ -59,7 +62,7 @@ const StudentRow = ({ student, status, odReason, onStatusChange, onOdReasonChang
             className="glass-input od-input"
             placeholder="Enter reason..."
             value={odReason}
-            onChange={(e) => onOdReasonChange(student.id, e.target.value)}
+            onChange={(e) => onOdReasonChange(student.enrollmentNumber, e.target.value)}
           />
         </div>
       )}

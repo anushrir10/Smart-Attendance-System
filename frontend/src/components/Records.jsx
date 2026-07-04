@@ -21,7 +21,7 @@ const Records = ({ records, onUpdate, onStudentClick }) => {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:5000/attendance/${recordId}/student/${studentId}`, {
+      const response = await fetch(`http://${window.location.hostname}:5000/attendance/${recordId}/student/${studentId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -90,7 +90,7 @@ const Records = ({ records, onUpdate, onStudentClick }) => {
           onChange={(e) => setSelectedMonth(e.target.value)}
         />
         <button className="glass-button download-btn" onClick={handleDownloadCSV}>
-          📥 Download CSV
+          Download CSV
         </button>
       </div>
 

@@ -16,20 +16,20 @@ const QRScannerPage = () => {
 
   return (
     <div className="qr-scanner-page">
-      <h1 className="page-title">📱 Attendance QR System</h1>
+      <h1 className="page-title">Attendance QR System</h1>
 
       <div className="qr-mode-selector">
         <button
           className={`mode-button ${mode === 'scan' ? 'active' : ''}`}
           onClick={() => setMode('scan')}
         >
-          📸 Scan QR Code
+          Scan QR Code
         </button>
         <button
           className={`mode-button ${mode === 'generate' ? 'active' : ''}`}
           onClick={() => setMode('generate')}
         >
-          🔑 Generate QR Code
+          Generate QR Code
         </button>
       </div>
 
@@ -49,7 +49,7 @@ const QRScannerPage = () => {
             className="action-button primary"
             onClick={() => setShowScanner(true)}
           >
-            📱 Open Scanner
+            Open Scanner
           </button>
         </div>
       )}
@@ -103,7 +103,7 @@ const QRScannerPage = () => {
             className="action-button primary"
             onClick={() => setShowGenerator(true)}
           >
-            🔑 Generate QR Code
+            Generate QR Code
           </button>
         </div>
       )}
@@ -111,22 +111,22 @@ const QRScannerPage = () => {
       {/* info Cards */}
       <div className="info-cards">
         <div className="info-card">
-          <div className="card-icon">⚡</div>
+          <div className="card-icon"></div>
           <h3>Fast</h3>
           <p>Mark attendance in seconds</p>
         </div>
         <div className="info-card">
-          <div className="card-icon">🔒</div>
+          <div className="card-icon"></div>
           <h3>Secure</h3>
           <p>30-second expiring codes</p>
         </div>
         <div className="info-card">
-          <div className="card-icon">📊</div>
+          <div className="card-icon"></div>
           <h3>Accurate</h3>
           <p>Automatic record keeping</p>
         </div>
         <div className="info-card">
-          <div className="card-icon">📱</div>
+          <div className="card-icon"></div>
           <h3>Mobile</h3>
           <p>Works on all devices</p>
         </div>

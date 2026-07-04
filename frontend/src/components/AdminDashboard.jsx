@@ -1,6 +1,13 @@
 import React, { useMemo } from 'react';
-import { Pie, Bar, Line } from 'react-chartjs-2';
+import { Pie, Bar } from 'react-chartjs-2';
+import {
+  Chart as ChartJS,
+  ArcElement, CategoryScale, LinearScale, BarElement,
+  Tooltip, Legend
+} from 'chart.js';
 import './AdminDashboard.css';
+
+ChartJS.register(ArcElement, CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
 const AdminDashboard = ({ records }) => {
   const statistics = useMemo(() => {
@@ -21,6 +28,7 @@ const AdminDashboard = ({ records }) => {
     const studentAttendance = {};
 
     records.forEach(record => {
+      if (!record.students) return;
       record.students.forEach(student => {
         studentSet.add(student.id);
         if (!studentAttendance[student.id]) {
@@ -107,13 +115,13 @@ const AdminDashboard = ({ records }) => {
   return (
     <div className="admin-dashboard-page">
       <div className="page-header">
-        <h1>📊 Admin Dashboard</h1>
+        <h1>Admin Dashboard</h1>
         <p>System-wide attendance statistics and analytics</p>
       </div>
 
       <div className="admin-stats-grid">
         <div className="stat-card">
-          <div className="stat-icon">👥</div>
+          <div className="stat-icon"></div>
           <div className="stat-content">
             <div className="stat-number">{statistics.totalStudents}</div>
             <div className="stat-label">Total Students</div>
@@ -121,7 +129,7 @@ const AdminDashboard = ({ records }) => {
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon">📚</div>
+          <div className="stat-icon"></div>
           <div className="stat-content">
             <div className="stat-number">{statistics.totalClasses}</div>
             <div className="stat-label">Classes Conducted</div>
@@ -129,7 +137,7 @@ const AdminDashboard = ({ records }) => {
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon">📈</div>
+          <div className="stat-icon"></div>
           <div className="stat-content">
             <div className="stat-number">{statistics.avgAttendance}%</div>
             <div className="stat-label">Average Attendance</div>
@@ -137,7 +145,7 @@ const AdminDashboard = ({ records }) => {
         </div>
 
         <div className="stat-card alert">
-          <div className="stat-icon">⚠️</div>
+          <div className="stat-icon"></div>
           <div className="stat-content">
             <div className="stat-number">{statistics.defaulterCount}</div>
             <div className="stat-label">Defaulters (&lt; 75%)</div>

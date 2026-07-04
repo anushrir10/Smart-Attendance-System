@@ -15,14 +15,13 @@ import AdminDashboard from './components/AdminDashboard';
 import QRScannerPage from './components/QRScannerPage';
 import ParentAlerts from './components/ParentAlerts';
 import ScanPage from './components/ScanPage';
-import './App.css';
+import { Routes, Route, useLocation } from 'react-router-dom';
+
 
 function AppContent() {
-  // Determine if the URL is /scan to show ScanPage instead of dashboard
-  const isScanRoute = window.location.pathname === '/scan';
-  
-  // Temporarily bypass authentication for debugging
-  const [currentPage, setCurrentPage] = useState(isScanRoute ? 'scan' : 'attendance');
+  const location = useLocation();
+  const isScanRoute = location.pathname === '/scan';
+  const [currentPage, setCurrentPage] = useState('attendance');
   const [attendanceRecords, setAttendanceRecords] = useState([]);
   const [loadingRecords, setLoadingRecords] = useState(true);
   const [error, setError] = useState(null);
@@ -37,14 +36,39 @@ function AppContent() {
       fetchAttendanceRecords();
       fetchParentAlerts();
     }, 30000);
-    return () => clearInterval(interval);
+
+    // Background Geolocation Pre-Fetching
+    let geoWatchId = null;
+    if (navigator.geolocation) {
+      geoWatchId = navigator.geolocation.watchPosition(
+        (position) => {
+          window.cachedLocation = {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            timestamp: Date.now()
+          };
+        },
+        (error) => {
+          console.error("Background Location error:", error);
+        },
+        { enableHighAccuracy: false, maximumAge: 60000, timeout: 3000 }
+      );
+    }
+
+    return () => {
+      clearInterval(interval);
+      if (geoWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(geoWatchId);
+      }
+    };
   }, []);
 
   const fetchAttendanceRecords = async () => {
     try {
       setError(null);
-      const response = await fetch('http://localhost:5000/attendance');
+      const response = await fetch(`http://${window.location.hostname}:5000/attendance`);
       if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
       const data = await response.json();
       setAttendanceRecords(Array.isArray(data) ? data : []);
     } catch (err) {
@@ -58,8 +82,9 @@ function AppContent() {
 
   const fetchParentAlerts = async () => {
     try {
-      const response = await fetch('http://localhost:5000/alerts');
+      const response = await fetch(`http://${window.location.hostname}:5000/alerts`);
       if (response.ok) {
+
         const data = await response.json();
         setParentAlerts(Array.isArray(data) ? data : []);
       }
@@ -72,46 +97,12 @@ function AppContent() {
     setSelectedStudent(student);
   };
 
-  const commonProps = { records: attendanceRecords, onStudentClick: handleStudentClick };
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <DashboardCards records={attendanceRecords} />;
-      case 'attendance':
-        return <Attendance onSave={fetchAttendanceRecords} {...commonProps} />;
-      case 'analytics':
-        return <Analytics {...commonProps} />;
-      case 'dashboard':
-        return <DashboardCards records={attendanceRecords} />;
-      case 'monthly-view':
-        return <MonthlyView records={attendanceRecords} />;
-      case 'heatmap-calendar':
-        return <HeatmapCalendar records={attendanceRecords} />;
-      case 'reports':
-        return <PDFReport records={attendanceRecords} />;
-      case 'monthly-report':
-        return <MonthlyReport records={attendanceRecords} />;
-      case 'alerts':
-        return <AttendanceAlerts records={attendanceRecords} />;
-      case 'leaderboard':
-        return <Leaderboard records={attendanceRecords} />;
-      case 'admin':
-        return <AdminDashboard records={attendanceRecords} />;
-      case 'qr-scanner':
-        return <QRScannerPage />;
-      case 'parent-alerts':
-        return <ParentAlerts alerts={parentAlerts} />;
-      case 'scan':
-        return <ScanPage />;
-      default:
-        return <Attendance onSave={fetchAttendanceRecords} {...commonProps} />;
-    }
-  };
+  const safeRecords = attendanceRecords.filter(r => r && r.students && Array.isArray(r.students));
+  const commonProps = { records: safeRecords, onStudentClick: handleStudentClick };
 
   return (
     <div className="app" data-theme={darkMode ? 'dark' : 'light'}>
-      {currentPage !== 'scan' && (
+      {!isScanRoute && (
         <Navbar 
           currentPage={currentPage} 
           setCurrentPage={setCurrentPage}
@@ -122,13 +113,39 @@ function AppContent() {
       )}
       <div className="main-content">
         {error && <div className="error-banner">{error}</div>}
-        {loadingRecords && currentPage === 'dashboard' ? (
-          <div className="loading-spinner">
-            <p>Loading attendance data...</p>
-          </div>
-        ) : (
-          renderPage()
-        )}
+        
+        <Routes>
+          <Route path="/scan" element={<ScanPage />} />
+          <Route path="/" element={
+            loadingRecords && currentPage === 'dashboard' ? (
+              <div className="loading-spinner">
+                <p>Loading attendance data...</p>
+              </div>
+            ) : (
+              (() => {
+                switch (currentPage) {
+                  case 'home': return <DashboardCards records={safeRecords} />;
+                  case 'attendance': return <Attendance onSave={fetchAttendanceRecords} {...commonProps} />;
+                  case 'analytics': return <Analytics {...commonProps} />;
+                  case 'dashboard': return <DashboardCards records={safeRecords} />;
+                  case 'records': return <Records records={safeRecords} onUpdate={fetchAttendanceRecords} onStudentClick={handleStudentClick} />;
+                  case 'monthly-view': return <MonthlyView records={safeRecords} />;
+                  case 'heatmap-calendar': return <HeatmapCalendar records={safeRecords} />;
+                  case 'reports': return <PDFReport records={safeRecords} />;
+                  case 'monthly-report': return <MonthlyReport records={safeRecords} />;
+                  case 'alerts': return <AttendanceAlerts records={safeRecords} />;
+                  case 'leaderboard': return <Leaderboard records={safeRecords} />;
+                  case 'admin': return <AdminDashboard records={safeRecords} />;
+                  case 'qr-scanner': return <QRScannerPage />;
+                  case 'parent-alerts': return <ParentAlerts alerts={parentAlerts} />;
+                  default: return <Attendance onSave={fetchAttendanceRecords} {...commonProps} />;
+                }
+              })()
+            )
+          } />
+          {/* Fallback */}
+          <Route path="*" element={<Attendance onSave={fetchAttendanceRecords} {...commonProps} />} />
+        </Routes>
       </div>
       {selectedStudent && (
         <StudentProfile
@@ -140,6 +157,7 @@ function AppContent() {
     </div>
   );
 }
+
 
 function App() {
   return <AppContent />;

@@ -222,7 +222,7 @@ const PDFReport = ({ records }) => {
               onClick={generatePDF}
               disabled={generating}
             >
-              {generating ? 'Generating...' : '📄 Generate Report'}
+              {generating ? 'Generating...' : 'Generate Report'}
             </button>
           </div>
         </div>

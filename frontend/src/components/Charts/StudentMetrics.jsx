@@ -59,7 +59,7 @@ const StudentMetrics = ({ records, selectedDept, selectedSection }) => {
       {/* Low Attendance Alert */}
       {studentMetrics.lowAttendance.length > 0 && (
         <div className="glass-card alert-card">
-          <h3>⚠️ Low Attendance Alert</h3>
+          <h3>Low Attendance Alert</h3>
           <div className="alert-students">
             {studentMetrics.lowAttendance.map(student => (
               <div key={student.id} className="alert-item">
@@ -76,7 +76,7 @@ const StudentMetrics = ({ records, selectedDept, selectedSection }) => {
 
       {/* Student Metrics Table */}
       <div className="glass-card metrics-table-card">
-        <h3>📊 Student Attendance Metrics</h3>
+        <h3>Student Attendance Metrics</h3>
         {studentMetrics.all.length === 0 ? (
           <div style={{ padding: '30px', textAlign: 'center', color: '#666' }}>
             No attendance data available

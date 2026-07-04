@@ -157,7 +157,7 @@ const MonthlyReport = ({ records }) => {
           onClick={downloadCSV}
           disabled={!department || !section || reportData.length === 0}
         >
-          📥 Download CSV
+          Download CSV
         </button>
       </div>
 

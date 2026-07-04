@@ -85,7 +85,7 @@ const Analytics = ({ records }) => {
     <div className="analytics-page">
       {/* Page Header */}
       <div className="page-header">
-        <h1>📊 Analytics Dashboard</h1>
+        <h1>Analytics Dashboard</h1>
         <p>Comprehensive attendance analytics and student performance metrics</p>
       </div>
 
@@ -107,7 +107,7 @@ const Analytics = ({ records }) => {
       {/* Summary Cards */}
       <div className="summary-cards-grid">
         <div className="glass-card summary-card">
-          <div className="summary-icon">👥</div>
+          <div className="summary-icon"></div>
           <div className="summary-content">
             <div className="summary-label">Total Students</div>
             <div className="summary-value">{summaryStats.totalStudents}</div>
@@ -115,7 +115,7 @@ const Analytics = ({ records }) => {
         </div>
 
         <div className="glass-card summary-card">
-          <div className="summary-icon">📈</div>
+          <div className="summary-icon"></div>
           <div className="summary-content">
             <div className="summary-label">Avg Attendance</div>
             <div className="summary-value">{summaryStats.avgAttendance}%</div>
@@ -123,7 +123,7 @@ const Analytics = ({ records }) => {
         </div>
 
         <div className="glass-card summary-card">
-          <div className="summary-icon">⚠️</div>
+          <div className="summary-icon"></div>
           <div className="summary-content">
             <div className="summary-label">Below 75%</div>
             <div className="summary-value" style={{ color: '#ef4444' }}>
@@ -133,7 +133,7 @@ const Analytics = ({ records }) => {
         </div>
 
         <div className="glass-card summary-card">
-          <div className="summary-icon">📚</div>
+          <div className="summary-icon"></div>
           <div className="summary-content">
             <div className="summary-label">Subjects</div>
             <div className="summary-value">{summaryStats.subjectsCount}</div>

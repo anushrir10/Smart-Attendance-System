@@ -46,7 +46,7 @@ const TopStudents = ({ records, selectedDept, selectedSection }) => {
   if (topStudents.length === 0) {
     return (
       <div className="glass-card">
-        <h3>🏆 Top 5 Students</h3>
+        <h3>Top 5 Students</h3>
         <div style={{ padding: '40px', textAlign: 'center', color: '#666' }}>
           Select department and section to view top performers
         </div>
@@ -56,7 +56,7 @@ const TopStudents = ({ records, selectedDept, selectedSection }) => {
 
   return (
     <div className="glass-card">
-      <h3>🏆 Top 5 Students by Attendance</h3>
+      <h3>Top 5 Students by Attendance</h3>
       <div className="top-students-list">
         {topStudents.map((student, index) => (
           <div key={student.id} className="student-rank-item">

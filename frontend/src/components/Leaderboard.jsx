@@ -58,18 +58,13 @@ const Leaderboard = ({ records, department: propDept, section: propSection }) =>
   }, [records, department, section]);
 
   const getMedalEmoji = (rank) => {
-    switch(rank) {
-      case 1: return '🥇';
-      case 2: return '🥈';
-      case 3: return '🥉';
-      default: return '';
-    }
+    return '';
   };
 
   return (
     <div className="leaderboard-page">
       <div className="page-header">
-        <h1>🏆 Class Leaderboard</h1>
+        <h1>Class Leaderboard</h1>
         <p>Top 10 students ranked by attendance percentage</p>
       </div>
 
@@ -107,7 +102,7 @@ const Leaderboard = ({ records, department: propDept, section: propSection }) =>
 
       {topStudents.length === 0 ? (
         <div className="empty-state">
-          <p>📊 No attendance data available yet</p>
+          <p>No attendance data available yet</p>
         </div>
       ) : (
         <div className="leaderboard-container">

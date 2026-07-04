@@ -1,0 +1,258 @@
+[
+  {
+    "id": 1777267403667,
+    "department": "CSE",
+    "class": "A",
+    "section": "A",
+    "subject": "Database Management Systems",
+    "date": "2026-04-27",
+    "students": [
+      {
+        "id": "2117240020001",
+        "name": "Aakash BK",
+        "enrollmentNumber": "2117240020001",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020002",
+        "name": "Aarthi M",
+        "enrollmentNumber": "2117240020002",
+        "status": "Absent",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020003",
+        "name": "Aashida V",
+        "enrollmentNumber": "2117240020003",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020004",
+        "name": "Abhilash M",
+        "enrollmentNumber": "2117240020004",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020005",
+        "name": "Abimanue M",
+        "enrollmentNumber": "2117240020005",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020006",
+        "name": "Abina Jerlin M",
+        "enrollmentNumber": "2117240020006",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020007",
+        "name": "Abinaya S G",
+        "enrollmentNumber": "2117240020007",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020008",
+        "name": "Abinesh S",
+        "enrollmentNumber": "2117240020008",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020010",
+        "name": "Abishek S",
+        "enrollmentNumber": "2117240020010",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020011",
+        "name": "Adarsh H",
+        "enrollmentNumber": "2117240020011",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020012",
+        "name": "Aditya Parthasarathy",
+        "enrollmentNumber": "2117240020012",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020013",
+        "name": "Afsa R",
+        "enrollmentNumber": "2117240020013",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020014",
+        "name": "Aiswaryaa Babu",
+        "enrollmentNumber": "2117240020014",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020015",
+        "name": "Akash A",
+        "enrollmentNumber": "2117240020015",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020016",
+        "name": "Akshara P",
+        "enrollmentNumber": "2117240020016",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020017",
+        "name": "Akshay V",
+        "enrollmentNumber": "2117240020017",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020018",
+        "name": "Akshaya K",
+        "enrollmentNumber": "2117240020018",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020019",
+        "name": "Akshaya M",
+        "enrollmentNumber": "2117240020019",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020020",
+        "name": "Akshaya RL",
+        "enrollmentNumber": "2117240020020",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020021",
+        "name": "Akshaya Darshini",
+        "enrollmentNumber": "2117240020021",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020022",
+        "name": "Akshitha P",
+        "enrollmentNumber": "2117240020022",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020023",
+        "name": "Akshitha Sivakumar",
+        "enrollmentNumber": "2117240020023",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020024",
+        "name": "Ambati Nikhitha",
+        "enrollmentNumber": "2117240020024",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020025",
+        "name": "Amudhan M",
+        "enrollmentNumber": "2117240020025",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020026",
+        "name": "Anisha Pathak",
+        "enrollmentNumber": "2117240020026",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020027",
+        "name": "Aniska S P",
+        "enrollmentNumber": "2117240020027",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020028",
+        "name": "Anjasri V",
+        "enrollmentNumber": "2117240020028",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020029",
+        "name": "Anusha B",
+        "enrollmentNumber": "2117240020029",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020030",
+        "name": "Anushri R",
+        "enrollmentNumber": "2117240020030",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020031",
+        "name": "Aravind Raj",
+        "enrollmentNumber": "2117240020031",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020032",
+        "name": "Arnav Kumar",
+        "enrollmentNumber": "2117240020032",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020033",
+        "name": "Arvind N",
+        "enrollmentNumber": "2117240020033",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020034",
+        "name": "Asanthika A",
+        "enrollmentNumber": "2117240020034",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020035",
+        "name": "Aseema S",
+        "enrollmentNumber": "2117240020035",
+        "status": "Present",
+        "odReason": ""
+      },
+      {
+        "id": "2117240020036",
+        "name": "Asha A",
+        "enrollmentNumber": "2117240020036",
+        "status": "Present",
+        "odReason": ""
+      }
+    ],
+    "timestamp": "2026-04-27T05:23:23.667Z"
+  }
+]

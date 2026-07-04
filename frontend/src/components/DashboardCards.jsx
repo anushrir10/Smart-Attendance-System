@@ -26,25 +26,25 @@ const DashboardCards = ({ records }) => {
     {
       title: 'Total Students',
       value: totalStudents,
-      icon: '👥',
+      icon: '',
       color: 'primary'
     },
     {
       title: 'Present Today',
       value: presentToday,
-      icon: '✅',
+      icon: '',
       color: 'success'
     },
     {
       title: 'Absent Today',
       value: absentToday,
-      icon: '❌',
+      icon: '',
       color: 'danger'
     },
     {
       title: 'On Duty Today',
       value: odToday,
-      icon: '📝',
+      icon: '',
       color: 'warning'
     }
   ];

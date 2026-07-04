@@ -1,123 +1,174 @@
 .scan-page-container {
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  background-color: #f3f4f6;
+  background: #0f172a;
   padding: 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: inherit;
 }
 
 .scan-card {
-  background: white;
-  border-radius: 12px;
-  padding: 30px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  max-width: 400px;
   width: 100%;
+  max-width: 400px;
+  background: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 44px 36px;
   text-align: center;
+  color: white;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
 }
 
-.scan-card.error {
-  border-top: 4px solid #ef4444;
+.status-header {
+  height: 110px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
 }
 
-.scan-card .icon {
-  font-size: 3rem;
-  margin-bottom: 15px;
+/* Big animated result circles */
+.result-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.title {
-  color: #1f2937;
-  font-size: 1.5rem;
-  margin-bottom: 20px;
-  font-weight: 600;
+.success-circle {
+  background: rgba(16, 185, 129, 0.15);
+  border: 3px solid #10b981;
+  color: #10b981;
 }
 
-.session-details {
-  background: #f8fafc;
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  text-align: left;
-  border: 1px solid #e2e8f0;
+.error-circle {
+  background: rgba(239, 68, 68, 0.15);
+  border: 3px solid #ef4444;
+  color: #ef4444;
 }
 
-.session-details p {
-  margin: 5px 0;
-  color: #475569;
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.content h1 {
+  margin-bottom: 10px;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.content p {
+  color: #94a3b8;
+  line-height: 1.6;
   font-size: 0.95rem;
 }
 
-.session-details strong {
-  color: #1e293b;
+.redirect-note {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: #10b981;
+  opacity: 0.8;
 }
 
-.form-group {
-  margin-bottom: 20px;
+.back-btn {
+  margin-top: 32px;
+  background: #4facfe;
+  color: white;
+  border: none;
+  padding: 13px 32px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.back-btn:hover { transform: translateY(-2px); }
+
+/* ── Enrollment form ────────────────────────────── */
+
+.scan-card.enter-id { text-align: center; }
+
+.icon { font-size: 3rem; line-height: 1; }
+
+.id-entry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 28px 0 0;
   text-align: left;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 8px;
-  color: #334155;
-  font-weight: 500;
-}
-
-.select-dropdown {
+.id-field {
   width: 100%;
-  padding: 10px 15px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  color: white;
   font-size: 1rem;
-  color: #1e293b;
-  background-color: white;
-  transition: border-color 0.2s;
-}
-
-.select-dropdown:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  box-sizing: border-box;
+  transition: border-color 0.2s, background 0.2s;
 }
 
-.mark-btn {
+.id-field:focus {
+  border-color: #4facfe;
+  background: rgba(79, 172, 254, 0.1);
+}
+
+.id-field::placeholder { color: #64748b; }
+
+.submit-btn {
   width: 100%;
-  padding: 12px;
-  background-color: #3b82f6;
+  padding: 14px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
   color: white;
   border: none;
-  border-radius: 6px;
-  font-size: 1.05rem;
-  font-weight: 600;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: opacity 0.2s, transform 0.2s;
+  letter-spacing: 0.02em;
 }
 
-.mark-btn:hover:not(:disabled) {
-  background-color: #2563eb;
+.submit-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-2px);
 }
 
-.mark-btn:disabled {
-  background-color: #94a3b8;
+.submit-btn:disabled {
+  opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
 }
 
-.error-message {
-  color: #dc2626;
-  background-color: #fef2f2;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 15px;
-  font-size: 0.9rem;
+/* ── Button loading state ───────────────────────── */
+
+.btn-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
 }
 
-.success-screen h2 {
-  color: #16a34a;
-  margin-bottom: 10px;
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
 }
 
-.success-screen p {
-  color: #64748b;
-}
+@keyframes spin { to { transform: rotate(360deg); } }

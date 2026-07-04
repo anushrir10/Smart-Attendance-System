@@ -1,0 +1,56 @@
+[
+  {
+    "sessionId": "19ccbc3f",
+    "department": "CSE",
+    "section": "A",
+    "subject": "Database Management Systems",
+    "date": "2026-04-27",
+    "secret": "2ced33946260cb5f6b36d5836249a1675a2d4946c1b2a444d938505906f1c4ec",
+    "createdAt": "2026-04-27T05:17:52.672Z"
+  },
+  {
+    "sessionId": "68401772",
+    "department": "CSE",
+    "section": "A",
+    "subject": "Database Management Systems",
+    "date": "2026-04-27",
+    "secret": "5acce739c764539c9abacb77364865119aa14e3514885f5fa5c05e440dd6ad34",
+    "createdAt": "2026-04-27T05:17:52.675Z"
+  },
+  {
+    "sessionId": "313e3e7b",
+    "department": "CSE",
+    "section": "A",
+    "subject": "Database Management Systems",
+    "date": "2026-04-27",
+    "secret": "19e42f372287f4ff8b30f41bb4e4d94ffd27dd30ec00f7ccc4c8d2d3150cae9e",
+    "createdAt": "2026-04-27T05:23:29.570Z"
+  },
+  {
+    "sessionId": "751bc051",
+    "department": "CSE",
+    "section": "A",
+    "subject": "Database Management Systems",
+    "date": "2026-04-27",
+    "secret": "eeba478e050ceb1fb446a3994be9c065dd7c072687da9c9a1c528c274c3749e0",
+    "createdAt": "2026-04-27T05:23:29.573Z"
+  },
+  {
+    "sessionId": "8ce2224f",
+    "department": "CSE",
+    "section": "A",
+    "subject": "Database Management Systems",
+    "date": "2026-04-27",
+    "secret": "a893485b3b1dfaaf1e47db4b01c4592d7fc1cd098a3b33728eb26d5d1965f81a",
+    "createdAt": "2026-04-27T05:23:44.958Z"
+  },
+  {
+    "sessionId": "d5dbbad1",
+    "department": "CSE",
+    "section": "A",
+    "subject": "Database Management Systems",
+    "date": "2026-04-27",
+    "secret": "aec7dcb5036f2dd8c4b026b3fa6cff3fd4c86fd3294f6707f057f75ab1c0b24e",
+    "createdAt": "2026-04-27T05:23:44.960Z"
+  }
+]

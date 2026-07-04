@@ -60,7 +60,7 @@ const ParentAlerts = ({ alerts = [] }) => {
   return (
     <div className="parent-alerts-container">
       <div className="alerts-header">
-        <h2>📧 Parent Notifications Log</h2>
+        <h2>Parent Notifications Log</h2>
         <p className="alerts-subtitle">
           {filteredAndSortedAlerts.length} notification{filteredAndSortedAlerts.length !== 1 ? 's' : ''}
         </p>
@@ -99,7 +99,7 @@ const ParentAlerts = ({ alerts = [] }) => {
       <div className="alerts-list">
         {filteredAndSortedAlerts.length === 0 ? (
           <div className="empty-state">
-            <div className="empty-icon">📭</div>
+            <div className="empty-icon"></div>
             <p>No notifications to display</p>
             <small>Parent notifications will appear here</small>
           </div>
@@ -142,8 +142,8 @@ const ParentAlerts = ({ alerts = [] }) => {
                 </div>
 
                 <div className="alert-actions">
-                  <button className="action-button">📱 Resend</button>
-                  <button className="action-button">👁️ View Student</button>
+                  <button className="action-button">Resend</button>
+                  <button className="action-button">View Student</button>
                 </div>
               </div>
             </div>
@@ -153,7 +153,7 @@ const ParentAlerts = ({ alerts = [] }) => {
 
       <div className="alerts-footer">
         <p className="footer-text">
-          📝 Notifications are automatically sent when a student's attendance falls below 75%
+          Notifications are automatically sent when a student's attendance falls below 75%
         </p>
       </div>
     </div>

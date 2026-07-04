@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import StudentRow from './StudentRow';
 import StudentProfile from './StudentProfile';
+import QRAttendance from './QRAttendance';
 import Filters from './Filters';
+
 import { departments as allDepartments, sections as allSections, subjects as allSubjects } from '../data/academicData';
 import './Attendance.css';
 
@@ -17,6 +19,8 @@ const Attendance = ({ records, onSave }) => {
   const [editingRecordId, setEditingRecordId] = useState(null);
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [dbStudents, setDbStudents] = useState([]);
+  const [showQRModal, setShowQRModal] = useState(false);
+
 
   const departments = allDepartments;
   const sections = allSections;
@@ -25,8 +29,9 @@ const Attendance = ({ records, onSave }) => {
 
   useEffect(() => {
     if (department && section) {
-      fetch(`http://localhost:5000/students?department=${department}&section=${section}`)
+      fetch(`http://${window.location.hostname}:5000/students?department=${department}&section=${section}`)
         .then(res => res.json())
+
         .then(data => setDbStudents(data))
         .catch(err => console.error("Error fetching students:", err));
     } else {
@@ -43,15 +48,30 @@ const Attendance = ({ records, onSave }) => {
     );
   }, [dbStudents, searchTerm]);
 
+  // Reset when class changes
   useEffect(() => {
-    const init = {};
-    const initOd = {};
-    filteredStudents.forEach(stu => {
-      init[stu.id] = 'Present';
-      initOd[stu.id] = '';
+    setAttendance({});
+    setOdReasons({});
+  }, [department, section, subject]);
+
+  // Initialize any student not yet in state to Present
+  useEffect(() => {
+    setAttendance(prev => {
+      const next = { ...prev };
+      filteredStudents.forEach(stu => {
+        const key = stu.enrollmentNumber;
+        if (!next[key]) next[key] = 'Present';
+      });
+      return next;
     });
-    setAttendance(init);
-    setOdReasons(initOd);
+    setOdReasons(prev => {
+      const next = { ...prev };
+      filteredStudents.forEach(stu => {
+        const key = stu.enrollmentNumber;
+        if (next[key] === undefined) next[key] = '';
+      });
+      return next;
+    });
   }, [filteredStudents]);
 
   const handleStatusChange = (id, status) => {
@@ -62,14 +82,23 @@ const Attendance = ({ records, onSave }) => {
     setOdReasons(prev => ({ ...prev, [id]: reason }));
   };
 
-  const attendanceHistory = useMemo(() => {
-    if (!department || !section || !subject) return [];
-    return records.filter(r =>
-      r.department === department &&
-      r.section === section &&
-      r.subject === subject
-    );
-  }, [records, department, section, subject]);
+  const [history, setHistory] = useState([]);
+
+  useEffect(() => {
+    if (department && section && subject) {
+      fetch(`http://${window.location.hostname}:5000/attendance/${section}`)
+        .then(res => res.json())
+
+        .then(data => {
+            // Filter by subject if returned all section records
+            setHistory(data.filter(r => r.subject === subject));
+        })
+        .catch(err => console.error("Error fetching history:", err));
+    }
+  }, [department, section, subject]);
+
+  const attendanceHistory = useMemo(() => history, [history]);
+
 
   const handleEditRecord = (record) => {
     if (!record) return;
@@ -81,11 +110,38 @@ const Attendance = ({ records, onSave }) => {
     const att = {};
     const od = {};
     record.students.forEach(s => {
-      att[s.id] = s.status;
-      od[s.id] = s.odReason || '';
+      const key = s.enrollmentNumber || s.id;
+      att[key] = s.status;
+      od[key] = s.odReason || '';
     });
     setAttendance(att);
     setOdReasons(od);
+  };
+
+  const downloadExcel = (payload) => {
+    const headers = ['S.No', 'Student Name', 'Enrollment Number', 'Status', 'OD Reason'];
+    const rows = payload.students.map((s, i) => [
+      i + 1,
+      s.name,
+      s.enrollmentNumber || '',
+      s.status,
+      s.odReason || ''
+    ]);
+
+    const csvContent = [
+      [`Department: ${payload.department}`, `Section: ${payload.section}`, `Subject: ${payload.subject}`, `Date: ${payload.date}`].join(','),
+      '',
+      headers.join(','),
+      ...rows.map(r => r.map(cell => `"${cell}"`).join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'application/vnd.ms-excel' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `attendance_${payload.department}_${payload.section}_${payload.date}.xls`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const handleSubmit = async (e) => {
@@ -104,20 +160,21 @@ const Attendance = ({ records, onSave }) => {
       subject,
       date,
       students: filteredStudents.map(stu => ({
-        id: stu.id,
+        id: stu.enrollmentNumber,
         name: stu.name,
         enrollmentNumber: stu.enrollmentNumber,
-        status: attendance[stu.id] || 'Present',
-        odReason: attendance[stu.id] === 'OD' ? odReasons[stu.id] : ''
+        status: attendance[stu.enrollmentNumber] || 'Present',
+        odReason: attendance[stu.enrollmentNumber] === 'OD' ? odReasons[stu.enrollmentNumber] : ''
       }))
     };
 
     setLoading(true);
     try {
       const url = editingRecordId ?
-        `http://localhost:5000/attendance/${editingRecordId}` :
-        'http://localhost:5000/attendance';
+        `http://${window.location.hostname}:5000/attendance/${editingRecordId}` :
+        `http://${window.location.hostname}:5000/attendance`;
       const method = editingRecordId ? 'PUT' : 'POST';
+
 
       const response = await fetch(url, {
         method,
@@ -127,6 +184,7 @@ const Attendance = ({ records, onSave }) => {
 
       if (response.ok) {
         setMessage(editingRecordId ? '✓ Attendance updated' : '✓ Attendance saved');
+        downloadExcel(payload);
         onSave();
         setEditingRecordId(null);
         setTimeout(() => setMessage(''), 3000);
@@ -196,10 +254,10 @@ const Attendance = ({ records, onSave }) => {
           <div className="students-grid">
             {filteredStudents.map(stu => (
               <StudentRow
-                key={stu.id}
+                key={stu.enrollmentNumber}
                 student={stu}
-                status={attendance[stu.id] || 'Present'}
-                odReason={odReasons[stu.id] || ''}
+                status={attendance[stu.enrollmentNumber] || 'Present'}
+                odReason={odReasons[stu.enrollmentNumber] || ''}
                 onStatusChange={handleStatusChange}
                 onOdReasonChange={handleOdChange}
                 onNameClick={setSelectedStudent}
@@ -216,9 +274,30 @@ const Attendance = ({ records, onSave }) => {
           >
             {loading ? 'Saving...' : editingRecordId ? 'Update Attendance' : 'Save Attendance'}
           </button>
+          
+          <button
+            className="glass-button secondary qr-btn"
+            type="button"
+            onClick={() => setShowQRModal(true)}
+            disabled={!department || !section || !subject}
+            style={{ backgroundColor: '#2563eb', color: 'white', border: 'none' }}
+          >
+            Generate QR Code
+          </button>
+          
           {message && <p className="message">{message}</p>}
         </div>
       </form>
+
+      {showQRModal && (
+        <QRAttendance
+          department={department}
+          section={section}
+          subject={subject}
+          onClose={() => setShowQRModal(false)}
+        />
+      )}
+
 
       {attendanceHistory.length > 0 && (
         <div className="attendance-table-container">
@@ -235,9 +314,10 @@ const Attendance = ({ records, onSave }) => {
             </thead>
             <tbody>
               {attendanceHistory.map(rec => {
-                const p = rec.students.filter(s => s.status === 'Present').length;
-                const a = rec.students.filter(s => s.status === 'Absent').length;
-                const o = rec.students.filter(s => s.status === 'OD').length;
+                const studentsList = rec.students || [];
+                const p = studentsList.filter(s => s.status === 'Present').length;
+                const a = studentsList.filter(s => s.status === 'Absent').length;
+                const o = studentsList.filter(s => s.status === 'OD').length;
                 return (
                   <tr key={rec.id}>
                     <td>{rec.date}</td>

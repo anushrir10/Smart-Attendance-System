@@ -1,86 +1,117 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import jsQR from 'jsqr';
+import { saveOffline } from '../services/offlineService';
 import './QRScanner.css';
 
+const getFingerprint = () => {
+  const { userAgent, platform, language } = navigator;
+  return btoa(`${userAgent}-${platform}-${language}`);
+};
+
+const getLocation = () => {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+      () => resolve(null),
+      { timeout: 5000 }
+    );
+  });
+};
+
 const QRScanner = ({ onClose }) => {
-  const [scannedData, setScannedData] = useState(null);
-  const [manualInput, setManualInput] = useState('');
+  const [step, setStep] = useState('enter-id'); // 'enter-id' | 'scanning' | 'result'
+  const [studentId, setStudentId] = useState(localStorage.getItem('studentId') || '');
+  const [idInput, setIdInput] = useState(localStorage.getItem('studentId') || '');
   const [scanResult, setScanResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [isOffline, setIsOffline] = useState(!navigator.onLine);
+
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
-  const [cameraActive, setCameraActive] = useState(false);
+  const requestRef = useRef(null);
 
-  // Parse QR data from scanned content
-  const parseQRData = (qrContent) => {
+  useEffect(() => {
+    const handleStatus = () => setIsOffline(!navigator.onLine);
+    window.addEventListener('online', handleStatus);
+    window.addEventListener('offline', handleStatus);
+    return () => {
+      window.removeEventListener('online', handleStatus);
+      window.removeEventListener('offline', handleStatus);
+    };
+  }, []);
+
+  const handleStartScan = () => {
+    if (!idInput.trim()) return;
+    const id = idInput.trim();
+    localStorage.setItem('studentId', id);
+    setStudentId(id);
+    setStep('scanning');
+  };
+
+  const handleQRDetected = async (qrContent) => {
+    if (loading || scanResult?.success) return;
+
+    setLoading(true);
+    stopCamera();
+
+    const deviceId = getFingerprint();
+    const location = await getLocation();
+
+    const payload = {
+      sessionId: 'auto',
+      token: qrContent,
+      studentId,
+      deviceId,
+      location,
+      timestamp: new Date().toISOString()
+    };
+
     try {
-      // QR data format: sessionId|department|section|subject|date|timestamp
-      const parts = qrContent.split('|');
-      if (parts.length >= 6) {
-        return {
-          sessionId: parts[0],
-          department: parts[1],
-          section: parts[2],
-          subject: parts[3],
-          date: parts[4],
-          timestamp: parts[5]
-        };
+      const response = await fetch(`http://${window.location.hostname}:5000/attendance/scan`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setScanResult({ success: true, message: 'Attendance recorded successfully!', type: 'online' });
+      } else {
+        setScanResult({ success: false, message: data.error || 'Failed to record attendance' });
       }
-      return null;
     } catch (err) {
-      console.error('Error parsing QR data:', err);
-      return null;
+      console.warn('Network error, saving offline...', err);
+      await saveOffline(payload);
+      setScanResult({ success: true, message: 'Saved offline. It will sync automatically.', type: 'offline' });
+    } finally {
+      setLoading(false);
+      setStep('result');
     }
   };
 
-  // Simulate QR code scanning with manual input
-  const handleScanSubmit = async (e) => {
-    e.preventDefault();
-    if (!manualInput.trim()) {
-      setScanResult({ success: false, message: 'Please enter or scan a QR code' });
-      return;
-    }
+  const tick = () => {
+    if (videoRef.current && videoRef.current.readyState === videoRef.current.HAVE_ENOUGH_DATA) {
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+      const context = canvas.getContext('2d');
 
-    const qrData = parseQRData(manualInput);
-    if (!qrData) {
-      setScanResult({ success: false, message: 'Invalid QR code format' });
-      return;
-    }
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-    setLoading(true);
-    try {
-      // Send to backend to mark attendance
-      const response = await fetch('http://localhost:5000/mark-attendance-qr', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sessionId: qrData.sessionId,
-          department: qrData.department,
-          section: qrData.section,
-          subject: qrData.subject,
-          date: qrData.date,
-          studentId: 'STUDENT_' + Date.now(), // In real app, get from auth
-          studentName: 'Student', // In real app, get from auth
-        })
+      const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+      const code = jsQR(imageData.data, imageData.width, imageData.height, {
+        inversionAttempts: 'dontInvert',
       });
 
-      if (response.ok) {
-        const result = await response.json();
-        setScanResult({
-          success: true,
-          message: `✓ Attendance marked for ${qrData.subject}`,
-          details: qrData
-        });
-        setManualInput('');
-        setTimeout(() => setScanResult(null), 3000);
-      } else {
-        setScanResult({ success: false, message: 'Failed to mark attendance. Session may have expired.' });
+      if (code) {
+        handleQRDetected(code.data);
+        return;
       }
-    } catch (err) {
-      console.error('Error marking attendance:', err);
-      setScanResult({ success: false, message: 'Error: ' + err.message });
-    } finally {
-      setLoading(false);
     }
+    requestRef.current = requestAnimationFrame(tick);
   };
 
   const startCamera = async () => {
@@ -90,115 +121,104 @@ const QRScanner = ({ onClose }) => {
       });
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        setCameraActive(true);
+        requestRef.current = requestAnimationFrame(tick);
       }
     } catch (err) {
-      console.error('Error accessing camera:', err);
-      setScanResult({ success: false, message: 'Camera access denied. Use manual input instead.' });
+      setScanResult({ success: false, message: 'Camera access denied. Please allow camera access.' });
+      setStep('result');
     }
   };
 
   const stopCamera = () => {
     if (videoRef.current && videoRef.current.srcObject) {
       videoRef.current.srcObject.getTracks().forEach(track => track.stop());
-      setCameraActive(false);
     }
+    if (requestRef.current) cancelAnimationFrame(requestRef.current);
   };
+
+  useEffect(() => {
+    if (step === 'scanning') {
+      startCamera();
+    }
+    return () => {
+      if (step === 'scanning') stopCamera();
+    };
+  }, [step]);
 
   return (
     <div className="qr-scanner-modal">
       <div className="qr-scanner-container">
-        <button className="close-button" onClick={() => {
-          stopCamera();
-          onClose();
-        }}>
-          ✕
-        </button>
+        <button className="close-button" onClick={() => { stopCamera(); onClose(); }}>✕</button>
 
-        <div className="scanner-header">
-          <h2>📱 QR Code Scanner</h2>
-          <p>Scan your attendance QR code or enter manually</p>
-        </div>
-
-        {/* Camera Preview */}
-        {cameraActive && (
-          <div className="camera-container">
-            <video 
-              ref={videoRef} 
-              autoPlay 
-              playsInline 
-              className="camera-preview"
-            />
-            <div className="scanner-overlay">
-              <div className="scan-box"></div>
-              <p className="scan-text">Align QR code within the box</p>
+        {step === 'enter-id' && (
+          <div className="student-id-step">
+            <div className="scanner-header">
+              <h2>Smart Scanner</h2>
+              <p>Enter your enrollment number to begin</p>
             </div>
+            <div className="student-id-form">
+              <label className="id-label">Enrollment Number / Roll No.</label>
+              <input
+                type="text"
+                className="glass-input id-input"
+                placeholder="e.g. 2021CSE001"
+                value={idInput}
+                onChange={(e) => setIdInput(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleStartScan()}
+                autoFocus
+              />
+              <button
+                type="button"
+                className="scan-start-button"
+                onClick={handleStartScan}
+                disabled={!idInput.trim()}
+              >
+                Open Scanner
+              </button>
+            </div>
+            <p className="id-note">
+              {isOffline ? 'Offline Mode — attendance will sync when connected' : 'Make sure you are inside the classroom'}
+            </p>
           </div>
         )}
 
-        {/* Manual Input */}
-        <form onSubmit={handleScanSubmit} className="scanner-form">
-          <div className="form-group">
-            <label htmlFor="qr-input">QR Code Data</label>
-            <input
-              id="qr-input"
-              type="text"
-              value={manualInput}
-              onChange={(e) => setManualInput(e.target.value)}
-              placeholder="Paste QR code content or enter session ID..."
-              className="qr-input"
-              autoFocus
-            />
-            <small className="input-hint">
-              Format: sessionId|department|section|subject|date|timestamp
-            </small>
-          </div>
+        {step === 'scanning' && (
+          <>
+            <div className="scanner-header">
+              <h2>Smart Scanner</h2>
+              <p>
+                <strong>{studentId}</strong> &nbsp;|&nbsp;
+                {isOffline ? 'Offline Mode Active' : 'Scanning...'}
+              </p>
+            </div>
+            <div className="camera-container">
+              <video ref={videoRef} autoPlay playsInline className="camera-preview" />
+              <canvas ref={canvasRef} style={{ display: 'none' }} />
+              <div className="scanner-overlay">
+                <div className={`scan-box ${loading ? 'scanning' : ''}`}></div>
+                <p className="scan-text">
+                  {loading ? 'Processing...' : 'Align QR code within the box'}
+                </p>
+              </div>
+            </div>
+          </>
+        )}
 
-          <div className="button-group">
-            <button 
-              type="button" 
-              className="secondary-button"
-              onClick={() => cameraActive ? stopCamera() : startCamera()}
-            >
-              {cameraActive ? '📷 Stop Camera' : '📷 Start Camera'}
-            </button>
-            <button 
-              type="submit" 
-              className="primary-button"
-              disabled={loading}
-            >
-              {loading ? '⏳ Processing...' : '✓ Mark Attendance'}
-            </button>
-          </div>
-        </form>
-
-        {/* Scan Result */}
-        {scanResult && (
-          <div className={`scan-result ${scanResult.success ? 'success' : 'error'}`}>
+        {step === 'result' && scanResult && (
+          <div className={`scan-result ${scanResult.success ? 'success' : 'error'} ${scanResult.type || ''}`}>
             <div className="result-icon">
               {scanResult.success ? '✓' : '✕'}
             </div>
             <p className="result-message">{scanResult.message}</p>
-            {scanResult.details && (
-              <div className="result-details">
-                <p><strong>Session:</strong> {scanResult.details.sessionId}</p>
-                <p><strong>Subject:</strong> {scanResult.details.subject}</p>
-                <p><strong>Department:</strong> {scanResult.details.department} - {scanResult.details.section}</p>
-              </div>
+            {scanResult.success ? (
+              <button type="button" className="done-button" onClick={onClose}>Done</button>
+            ) : (
+              <button type="button" className="done-button" onClick={() => { setScanResult(null); setStep('scanning'); startCamera(); }}>
+                Try Again
+              </button>
             )}
           </div>
         )}
-
-        {/* Instructions */}
-        <div className="scanner-instructions">
-          <h3>How to use:</h3>
-          <ol>
-            <li>Click "Start Camera" to enable QR code scanning (mobile)</li>
-            <li>Or paste the QR code data in the input field</li>
-            <li>Click "Mark Attendance" to confirm</li>
-            <li>You'll receive confirmation of attendance marking</li>
-          </ol>
-        </div>
       </div>
     </div>
   );

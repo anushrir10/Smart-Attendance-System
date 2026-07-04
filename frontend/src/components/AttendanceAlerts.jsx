@@ -61,7 +61,7 @@ const AttendanceAlerts = ({ records, department: propDept, section: propSection 
   return (
     <div className="alerts-page">
       <div className="page-header">
-        <h1>⚠️ Attendance Alerts</h1>
+        <h1>Attendance Alerts</h1>
         <p>Monitor students with attendance below 75%</p>
       </div>
 
@@ -99,12 +99,12 @@ const AttendanceAlerts = ({ records, department: propDept, section: propSection 
 
       {lowAttendanceStudents.length === 0 ? (
         <div className="empty-state">
-          <p>✅ No students with low attendance!</p>
+          <p>No students with low attendance!</p>
         </div>
       ) : (
         <div className="alerts-container">
           <div className="alerts-header">
-            <span className="alert-icon">⚠️</span>
+            <span className="alert-icon"></span>
             <h2>{lowAttendanceStudents.length} Student(s) at Risk</h2>
           </div>
 

@@ -4,8 +4,8 @@ import './Navbar.css';
 const Navbar = ({ currentPage, setCurrentPage, darkMode, setDarkMode, parentAlerts = [] }) => {
 
   const navItems = [
-    { id: 'home', label: 'Home', icon: '🏠' },
-    { id: 'academic-management', label: 'Academic Management', icon: '🎓', submenu: [
+    { id: 'home', label: 'Home', icon: '' },
+    { id: 'academic-management', label: 'Academic Management', icon: '', submenu: [
       { id: 'dashboard', label: 'Dashboard' },
       { id: 'attendance', label: 'Attendance' },
       { id: 'analytics', label: 'Analytics' },
@@ -13,14 +13,14 @@ const Navbar = ({ currentPage, setCurrentPage, darkMode, setDarkMode, parentAler
       { id: 'monthly-view', label: 'Monthly View' },
       { id: 'heatmap-calendar', label: 'Heatmap Calendar' }
     ]},
-    { id: 'advanced', label: 'Advanced', icon: '📈', submenu: [
+    { id: 'advanced', label: 'Advanced', icon: '', submenu: [
       { id: 'monthly-report', label: 'Monthly Report' },
       { id: 'alerts', label: 'Attendance Alerts' },
       { id: 'parent-alerts', label: 'Parent Notifications' },
       { id: 'leaderboard', label: 'Leaderboard' },
       { id: 'reports', label: 'Reports' }
     ]},
-    { id: 'admin', label: 'Admin', icon: '⚙️' }
+    { id: 'admin', label: 'Admin', icon: '' }
   ];
 
   const handleLogout = () => {
@@ -71,7 +71,7 @@ const Navbar = ({ currentPage, setCurrentPage, darkMode, setDarkMode, parentAler
           <div className="navbar-controls">
             {parentAlerts.length > 0 && (
               <div className="alerts-indicator" title={`${parentAlerts.length} parent alerts`}>
-                📧 {parentAlerts.length}
+                {parentAlerts.length} alerts
               </div>
             )}
             
@@ -80,7 +80,7 @@ const Navbar = ({ currentPage, setCurrentPage, darkMode, setDarkMode, parentAler
               onClick={() => setDarkMode(!darkMode)}
               title={darkMode ? 'Light Mode' : 'Dark Mode'}
             >
-              <span className="navbar-icon">{darkMode ? '☀️' : '🌙'}</span>
+              {darkMode ? 'Light Mode' : 'Dark Mode'}
             </button>
             
             <button className="navbar-button logout" onClick={handleLogout}>
